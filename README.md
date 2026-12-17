@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://t.me/PrismaOneVPN_bot?start=apps">Telegram</a> · <a href="https://github.com/Nemat0-0/PRISMA/releases">Версии</a> · <a href="https://t.me/PrismaOneVPN_bot?start=support">Поддержка</a>
+  <a href="https://t.me/PrismaOneVPN_bot?start=apk">APK в Telegram</a> · <a href="https://github.com/Nemat0-0/PRISMA/releases">Версии</a> · <a href="https://t.me/PrismaOneVPN_bot?start=support">Поддержка</a>
 </p>
 
 ## Как подключиться
@@ -19,8 +19,8 @@
 <details>
 <summary><strong>Android</strong>　Установка APK и первый запуск</summary>
 
-1. Скачайте [PRISMA 0.1.0](https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.0/PRISMA-0.1.0.apk) для Android 8.0 и новее. Откройте файл `PRISMA-0.1.0.apk` из папки **Загрузки**.
-2. Нажмите **Установить**. Если Google Play Защита предложит проверить приложение, дождитесь результата проверки.
+1. Скачайте [PRISMA 0.1.0](https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.0/PRISMA-0.1.0.apk) для Android 8.0 и новее или выберите **Получить APK в Telegram** в [меню бота](https://t.me/PrismaOneVPN_bot?start=apps). Откройте файл `PRISMA-0.1.0.apk` из папки **Загрузки**.
+2. Нажмите **Установить**. Если Google Play Защита предложит проверить приложение, запустите проверку и дождитесь результата.
 3. Войдите через Telegram и нажмите **Подключить**. При первом подключении Android запросит разрешение на VPN.
 
 Это предварительная версия. Если установка прервётся, проверьте размер файла — **29 171 014 байт**. Для обращения в [поддержку](https://t.me/PrismaOneVPN_bot?start=support) пригодятся модель телефона, версия Android и точный текст ошибки.
