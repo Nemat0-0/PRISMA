@@ -2,23 +2,29 @@
 <h1 align="center">PRISMA</h1>
 <p align="center">VPN для Windows с выходом во Франкфурте.<br>Подключите весь компьютер или выберите прокси для отдельных приложений.</p>
 <p align="center">
-  <a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.6.8/PRISMA-Setup-0.6.8-win-x64.exe"><img src="assets/download.svg" alt="Скачать для Windows x64" width="278"></a>
+  <a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.6.9/PRISMA-Setup-0.6.9-win-x64.exe"><img src="assets/download.svg" alt="Скачать для Windows x64" width="278"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/Nemat0-0/PRISMA/releases/tag/v0.6.8">Версия 0.6.8</a>　·　<a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.6.8/SHA256SUMS.txt">SHA-256</a>　·　<a href="https://t.me/PrismaOneVPN_bot">Войти через Telegram</a>
+  <a href="https://github.com/Nemat0-0/PRISMA/releases/tag/v0.6.9">Версия 0.6.9</a>　·　<a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.6.9/SHA256SUMS.txt">SHA-256</a>　·　<a href="https://t.me/PrismaOneVPN_bot">Войти через Telegram</a>
 </p>
 
 ![Окно PRISMA для Windows. Выбор сервера и режима подключения](assets/windows.png)
 
 ## Как подключиться
 
-1. Установите PRISMA и нажмите **Войти через Telegram**. Откроется [@PrismaOneVPN_bot](https://t.me/PrismaOneVPN_bot). Нажмите **Запустить**.
+1. Установите PRISMA, откройте профиль и нажмите **Войти через Telegram**. Откроется [@PrismaOneVPN_bot](https://t.me/PrismaOneVPN_bot). Нажмите **Запустить**.
 2. Сверьте шесть цифр в приложении и в чате. Если они совпадают, подтвердите вход в Telegram и нажмите **Войти** на компьютере.
 3. Выберите **Франкфурт** и нажмите **Подключить**. В режиме **Системный VPN** дождитесь статуса **VPN включён**.
 
 Telegram на телефоне? Отправьте боту `/key`, введите одноразовый ключ на компьютере и нажмите **Войти с ключом**. У вас будет пять минут. Затем сверьте цифры и подтвердите вход.
 
-**Первый день бесплатно.** С первого запуска бота у нового аккаунта есть 24 часа и 10 ГБ на одном устройстве. Дальше можно подключить «Базовый» за 150 Telegram Stars на 30 дней для трёх устройств. Автоматического продления нет.
+## Тарифы и приглашения
+
+Первые 24 часа бесплатны. На одном устройстве доступно 10 ГБ. Пока у вас пробный аккаунт, можно один раз добавить **3 дня и 10 ГБ**. У «Базового» срок 30 дней и до трёх устройств. Автосписания нет. Покупка Pro пока закрыта.
+
+[Текущие цены в Telegram Stars](https://t.me/PrismaOneVPN_bot?start=plans) доступны в разделе **Тарифы** и по команде `/plans`.
+
+**Пригласите друга.** Откройте [свою ссылку](https://t.me/PrismaOneVPN_bot?start=ref) и отправьте её другу до его первого запуска бота. После его первой оплаты «Базового» или Pro вы оба получите по 3 дня. Продление пробного периода за Stars бонуса не даёт. Возврат отменяет бонус.
 
 ## Установка и обновления
 
@@ -30,10 +36,10 @@ Telegram на телефоне? Отправьте боту `/key`, введит
 Откройте PowerShell в папке с загруженным файлом и выполните команду
 
 ```powershell
-Get-FileHash .\PRISMA-Setup-0.6.8-win-x64.exe -Algorithm SHA256
+Get-FileHash .\PRISMA-Setup-0.6.9-win-x64.exe -Algorithm SHA256
 ```
 
-Сравните результат с [SHA256SUMS.txt](https://github.com/Nemat0-0/PRISMA/releases/download/v0.6.8/SHA256SUMS.txt). Если значения различаются, не запускайте файл. При первой установке PRISMA скачивает сетевой компонент [sing-box](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) и проверяет архив и файлы внутри него.
+Сравните результат с [SHA256SUMS.txt](https://github.com/Nemat0-0/PRISMA/releases/download/v0.6.9/SHA256SUMS.txt). Если значения различаются, не запускайте файл. При первой установке PRISMA скачивает сетевой компонент [sing-box](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) и проверяет архив и файлы внутри него.
 
 </details>
 
