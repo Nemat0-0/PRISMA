@@ -1,0 +1,71 @@
+name: Verify and publish PRISMA 0.7.0 for Windows
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/attach-prisma-070.yml']
+
+permissions: {}
+
+jobs:
+  attach:
+    if: github.repository == 'Nemat0-0/PRISMA' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check SHA-256, upload both files and publish the Windows prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo='Nemat0-0/PRISMA'
+          exe='PRISMA-Setup-0.7.0-win-x64.exe'
+          digest='3267b919bdbca3c7c0d3d9ebf16ea1b45b1840d6761e1085f346844e1c6728ff'
+          release_sha=$(gh api "repos/$repo/commits/$GITHUB_SHA" --jq '.parents[0].sha')
+          test "$release_sha" = "2cc1904af2b5aa7258772e7ad435e3354e0a75a9"
+          draft_id() {
+            gh api "repos/$repo/releases/$id" | jq -er --arg h "$release_sha" 'select(.draft==true and .tag_name=="v0.7.0" and .target_commitish==$h) | .id'
+          }
+          gh api "repos/$repo/releases" | jq -e 'all(.[]; .tag_name != "v0.7.0" and .name != "PRISMA 0.7.0 · Windows x64")' >/dev/null
+          for part in 445454976f9b59c03571acc45eaf2e5ab669d5a7 86e0411f6cb2be7af0e2956a239497d70adfb7c4; do
+            gh api "repos/$repo/git/blobs/$part" -H 'Accept: application/vnd.github.raw+json' >> "$exe"
+          done
+          printf '%s  %s\n' "$digest" "$exe" > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          test "$(stat -c %s "$exe")" = 55239260
+          notes=$(cat <<'RELEASE'
+          **Новый главный экран.** Нажмите на призму или кнопку «Подключить». Сервер, режим и диагностика собраны внизу окна. Во время сеанса там видны задержка, трафик и время подключения.
+
+          **Светлая и тёмная темы.** Переключайте их значком солнца или луны. В настройках можно выбрать «Как в Windows». Смена темы сохраняет введённый текст и не прерывает соединение. Для отключения анимации используйте системные параметры Windows.
+
+          **Обновление с версии 0.6.7 и новее.** Отключите VPN и откройте «Настройки → Обновления → Обновить и перезапустить».
+
+          **Если у вас 0.6.6 или более ранняя версия**, один раз установите этот выпуск вручную. Отключите VPN и закройте PRISMA через значок в трее. Удалять приложение не нужно.
+
+          Скачайте **PRISMA-Setup-0.7.0-win-x64.exe** и **SHA256SUMS.txt** ниже. Установщик пока без подписи издателя Windows. Перед запуском сверьте SHA-256. Для первой установки нужны права администратора и доступ к GitHub. Встроенное обновление проверяет подпись PRISMA и контрольную сумму файла.
+
+          [Как войти в PRISMA](https://github.com/Nemat0-0/PRISMA#как-подключиться) · [Открыть Telegram](https://t.me/PrismaOneVPN_bot)
+          RELEASE
+          )
+          id=$(gh api --method POST "repos/$repo/releases" -f tag_name=v0.7.0 -f target_commitish="$release_sha" -f name='PRISMA 0.7.0 · Windows x64' -F draft=true -F prerelease=true -f body="$notes" --jq .id)
+          [[ "$id" =~ ^[1-9][0-9]*$ ]]
+          for file in "$exe" SHA256SUMS.txt; do
+            test "$(draft_id)" = "$id"
+            expected="sha256:$(sha256sum "$file" | cut -d ' ' -f 1)"
+            found=$(gh api "repos/$repo/releases/$id/assets" | jq -r --arg f "$file" '.[] | select(.name==$f) | .digest')
+            if [[ -z "$found" ]]; then
+              found=$(gh api --method POST "https://uploads.github.com/repos/$repo/releases/$id/assets?name=$file" \
+                -H 'Content-Type: application/octet-stream' --input "$file" --jq .digest)
+            fi
+            test "$found" = "$expected"
+            printf 'Verified %s\n' "$file"
+          done
+          test "$(draft_id)" = "$id"
+          for attempt in 1 2 3 4; do
+            if gh api "repos/$repo/releases/$id" | jq -e '(.assets | length) == 2' >/dev/null; then break; fi
+            sleep 3
+          done
+          gh api "repos/$repo/releases/$id" | jq -e --arg d "sha256:$digest" --arg f "$exe" '(.assets | length)==2 and any(.assets[]; .name==$f and .digest==$d) and any(.assets[]; .name=="SHA256SUMS.txt")' >/dev/null
+          gh api --method PATCH "repos/$repo/releases/$id" -F draft=false -F prerelease=true -f make_latest=false | jq -e '.draft == false and .prerelease == true and .tag_name=="v0.7.0"' >/dev/null
