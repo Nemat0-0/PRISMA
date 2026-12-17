@@ -1,0 +1,64 @@
+name: Verify and publish PRISMA 0.6.6 for Windows
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/attach-prisma-066.yml']
+
+permissions: {}
+
+jobs:
+  attach:
+    if: github.repository == 'Nemat0-0/PRISMA' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check SHA-256, upload both files and publish the Windows prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo='Nemat0-0/PRISMA'
+          exe='PRISMA-Setup-0.6.6-win-x64.exe'
+          digest='95ab9c7031eb0065e3a544f5159faf401283e8eed021a9d86a1bee1d9da9167e'
+          draft_id() {
+            gh api "repos/$repo/releases" | jq -er '
+              [.[] | select(.draft == true and .name == "PRISMA 0.6.6 · Windows x64")]
+              | if length == 1 then .[0].id else error("Expected exactly one matching draft") end'
+          }
+          release_sha=$(gh api "repos/$repo/commits/$GITHUB_SHA" --jq '.parents[0].sha')
+          [[ "$release_sha" =~ ^[0-9a-f]{40}$ ]]
+          gh api "repos/$repo/git/trees/$release_sha" | jq -e '.tree | length == 1 and .[0].path == "README.md" and .[0].sha == "381a338d872d4d869d66c8124895563ac7881884"' >/dev/null
+          gh api "repos/$repo/releases" | jq -e 'all(.[]; .tag_name != "v0.6.6" and .name != "PRISMA 0.6.6 · Windows x64")' >/dev/null
+          for part in ee3733a8568544a9f2aaf5e1ca9b3ed509d34f02 51550c687e3b78d266bdb3a07a34d41671ea0547; do
+            gh api "repos/$repo/git/blobs/$part" -H 'Accept: application/vnd.github.raw+json' >> "$exe"
+          done
+          printf '%s  %s\n' "$digest" "$exe" > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          test "$(stat -c %s "$exe")" = 56334844
+          notes=$(cat <<'RELEASE'
+          **Первый вход через Telegram без приглашения.** Откройте [@PrismaOneVPN_bot](https://t.me/PrismaOneVPN_bot) и отправьте `/start`. Новому аккаунту даётся 24 часа на одном устройстве. Вставьте ключ в PRISMA, сверьте цифры и подтвердите вход в чате и приложении. Новый ключ можно получить по команде `/key`.
+
+          Если вы уже пользуетесь PRISMA, сохраните существующий аккаунт. Откройте «Аккаунт → Telegram → Привязать Telegram». Если вышли, сначала выберите «Вход по номеру».
+
+          Скачайте **PRISMA-Setup-0.6.6-win-x64.exe** из Assets. Предварительный выпуск без цифровой подписи издателя. Сверьте SHA-256 с файлом SHA256SUMS.txt. Для установки нужны права администратора и доступ к GitHub для загрузки сетевого компонента. Перед обновлением отключите VPN и закройте PRISMA через значок в трее.
+          RELEASE
+          )
+          id=$(gh api --method POST "repos/$repo/releases" -f tag_name=v0.6.6 -f target_commitish="$release_sha" -f name='PRISMA 0.6.6 · Windows x64' -F draft=true -F prerelease=true -f body="$notes" --jq .id)
+          [[ "$id" =~ ^[1-9][0-9]*$ ]]
+          for file in "$exe" SHA256SUMS.txt; do
+            test "$(draft_id)" = "$id"
+            expected="sha256:$(sha256sum "$file" | cut -d ' ' -f 1)"
+            found=$(gh api "repos/$repo/releases/$id/assets" | jq -r --arg f "$file" '.[] | select(.name==$f) | .digest')
+            if [[ -z "$found" ]]; then
+              found=$(gh api --method POST "https://uploads.github.com/repos/$repo/releases/$id/assets?name=$file" \
+                -H 'Content-Type: application/octet-stream' --input "$file" --jq .digest)
+            fi
+            test "$found" = "$expected"
+            printf 'Verified %s\n' "$file"
+          done
+          test "$(draft_id)" = "$id"
+          test "$(gh api "repos/$repo/releases/$id" --jq '.assets | length')" = 2
+          gh api --method PATCH "repos/$repo/releases/$id" -F draft=false -F prerelease=true -f make_latest=false | jq -e '.draft == false and .prerelease == true and .tag_name=="v0.6.6"' >/dev/null
