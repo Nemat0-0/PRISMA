@@ -2,21 +2,30 @@
 <h1 align="center">PRISMA</h1>
 <p align="center">VPN для Windows с выходом во Франкфурте.<br>Подключите весь компьютер или выберите прокси для отдельных приложений.</p>
 <p align="center">
-  <a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.6.9/PRISMA-Setup-0.6.9-win-x64.exe"><img src="assets/download.svg" alt="Скачать для Windows x64" width="278"></a>
+  <a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.0/PRISMA-Setup-0.7.0-win-x64.exe"><img src="assets/download.svg" alt="Скачать для Windows x64" width="278"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/Nemat0-0/PRISMA/releases/tag/v0.6.9">Версия 0.6.9</a>　·　<a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.6.9/SHA256SUMS.txt">SHA-256</a>　·　<a href="https://t.me/PrismaOneVPN_bot">Войти через Telegram</a>
+  <a href="https://github.com/Nemat0-0/PRISMA/releases/tag/v0.7.0">Версия 0.7.0</a>　·　<a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.0/SHA256SUMS.txt">SHA-256</a>　·　<a href="https://t.me/PrismaOneVPN_bot">Войти через Telegram</a>
 </p>
 
-![Окно PRISMA для Windows. Выбор сервера и режима подключения](assets/windows.png)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/windows-light.png">
+  <img src="assets/windows.png" alt="Главное окно PRISMA с кнопкой подключения, выбором сервера и диагностикой">
+</picture>
 
 ## Как подключиться
 
 1. Установите PRISMA, откройте профиль и нажмите **Войти через Telegram**. Откроется [@PrismaOneVPN_bot](https://t.me/PrismaOneVPN_bot). Нажмите **Запустить**.
 2. Сверьте шесть цифр в приложении и в чате. Если они совпадают, подтвердите вход в Telegram и нажмите **Войти** на компьютере.
-3. Выберите **Франкфурт** и нажмите **Подключить**. В режиме **Системный VPN** дождитесь статуса **VPN включён**.
+3. Выберите **Франкфурт**. Нажмите на призму или кнопку **Подключить**. В режиме **Системный VPN** дождитесь статуса **VPN включён**.
 
 Telegram на телефоне? Отправьте боту `/key`, введите одноразовый ключ на компьютере и нажмите **Войти с ключом**. У вас будет пять минут. Затем сверьте цифры и подтвердите вход.
+
+## Главное окно
+
+Внизу окна выберите сервер и режим подключения. **Системный VPN** работает для всего компьютера. В режиме **Для приложений** через локальный прокси работают только те программы, где вы указали его адрес. В **Диагностике** можно проверить соединение.
+
+Нажмите на солнце или луну вверху окна, чтобы сменить тему. Если хотите, чтобы она менялась вместе с системой, выберите **Настройки → Тема → Как в Windows**.
 
 ## Тарифы и приглашения
 
@@ -36,10 +45,10 @@ Telegram на телефоне? Отправьте боту `/key`, введит
 Откройте PowerShell в папке с загруженным файлом и выполните команду
 
 ```powershell
-Get-FileHash .\PRISMA-Setup-0.6.9-win-x64.exe -Algorithm SHA256
+Get-FileHash .\PRISMA-Setup-0.7.0-win-x64.exe -Algorithm SHA256
 ```
 
-Сравните результат с [SHA256SUMS.txt](https://github.com/Nemat0-0/PRISMA/releases/download/v0.6.9/SHA256SUMS.txt). Если значения различаются, не запускайте файл. При первой установке PRISMA скачивает сетевой компонент [sing-box](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) и проверяет архив и файлы внутри него.
+Сравните результат с [SHA256SUMS.txt](https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.0/SHA256SUMS.txt). Если значения различаются, не запускайте файл. При первой установке PRISMA скачивает сетевой компонент [sing-box](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) и проверяет архив и файлы внутри него.
 
 </details>
 
