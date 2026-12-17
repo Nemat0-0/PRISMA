@@ -4,7 +4,7 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.0/PRISMA-0.1.0.apk"><img src="assets/android.svg" width="244" alt="Скачать для Android"></a>
+  <a href="https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.1/PRISMA-0.1.1.apk"><img src="assets/android.svg" width="244" alt="Скачать для Android"></a>
   <a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.1/PRISMA-Setup-0.7.1-win-x64.exe"><img src="assets/windows.svg" width="244" alt="Скачать для Windows"></a>
 </p>
 
@@ -19,11 +19,13 @@
 <details>
 <summary><strong>Android</strong>　Установка APK и первый запуск</summary>
 
-1. Скачайте [PRISMA 0.1.0](https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.0/PRISMA-0.1.0.apk) для Android 8.0 и новее или выберите **Получить APK в Telegram** в [меню бота](https://t.me/PrismaOneVPN_bot?start=apps). Откройте файл `PRISMA-0.1.0.apk` из папки **Загрузки**.
+1. Скачайте [PRISMA 0.1.1](https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.1/PRISMA-0.1.1.apk) для Android 8.0 и новее или выберите **Получить APK в Telegram** в [меню бота](https://t.me/PrismaOneVPN_bot?start=apps). Откройте файл `PRISMA-0.1.1.apk` из папки **Загрузки**.
 2. Нажмите **Установить**. Если Google Play Защита предложит проверить приложение, запустите проверку и дождитесь результата.
 3. Войдите через Telegram и нажмите **Подключить**. При первом подключении Android запросит разрешение на VPN.
 
-Это предварительная версия. Если установка прервётся, проверьте размер файла — **29 171 014 байт**. Для обращения в [поддержку](https://t.me/PrismaOneVPN_bot?start=support) пригодятся модель телефона, версия Android и точный текст ошибки.
+Уже есть 0.1.0? Откройте APK и нажмите **Обновить**. Вход и настройки сохранятся. С версии 0.1.1 PRISMA ищет обновления при запуске. Для ручной проверки откройте **Настройки → Проверить обновления**. Установку подтверждает владелец телефона.
+
+Если установка прервётся, проверьте размер файла — **29 187 454 байт**. Для обращения в [поддержку](https://t.me/PrismaOneVPN_bot?start=support) пригодятся модель телефона, версия Android и точный текст ошибки.
 
 </details>
 
@@ -54,13 +56,13 @@
 
 | Предварительные выпуски | Файл | SHA-256 |
 | --- | --- | --- |
-| [Android 0.1.0](https://github.com/Nemat0-0/PRISMA/releases/tag/android-v0.1.0) | APK · 29,2 МБ | [Сумма APK](https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.0/PRISMA-0.1.0.apk.sha256) |
+| [Android 0.1.1](https://github.com/Nemat0-0/PRISMA/releases/tag/android-v0.1.1) | APK · 29,2 МБ | [Сумма APK](https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.1/PRISMA-0.1.1.apk.sha256) |
 | [Windows 0.7.1](https://github.com/Nemat0-0/PRISMA/releases/tag/v0.7.1) | EXE · 55,2 МБ | [Сумма EXE](https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.1/SHA256SUMS.txt) |
 
 В Windows откройте PowerShell в папке с файлом и выполните команду для своей платформы.
 
 ```powershell
-Get-FileHash .\PRISMA-0.1.0.apk -Algorithm SHA256
+Get-FileHash .\PRISMA-0.1.1.apk -Algorithm SHA256
 Get-FileHash .\PRISMA-Setup-0.7.1-win-x64.exe -Algorithm SHA256
 ```
 
