@@ -2,10 +2,10 @@
 <h1 align="center">PRISMA</h1>
 <p align="center">VPN для Windows с выходом во Франкфурте.<br>Подключите весь компьютер или выберите прокси для отдельных приложений.</p>
 <p align="center">
-  <a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.0/PRISMA-Setup-0.7.0-win-x64.exe"><img src="assets/download.svg" alt="Скачать для Windows x64" width="278"></a>
+  <a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.1/PRISMA-Setup-0.7.1-win-x64.exe"><img src="assets/download.svg" alt="Скачать для Windows x64" width="278"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/Nemat0-0/PRISMA/releases/tag/v0.7.0">Версия 0.7.0</a>　·　<a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.0/SHA256SUMS.txt">SHA-256</a>　·　<a href="https://t.me/PrismaOneVPN_bot">Войти через Telegram</a>
+  <a href="https://github.com/Nemat0-0/PRISMA/releases/tag/v0.7.1">Версия 0.7.1</a>　·　<a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.1/SHA256SUMS.txt">SHA-256</a>　·　<a href="https://t.me/PrismaOneVPN_bot">Войти через Telegram</a>
 </p>
 
 <picture>
@@ -25,7 +25,7 @@ Telegram на телефоне? Отправьте боту `/key`, введит
 
 Внизу окна выберите сервер и режим подключения. **Системный VPN** работает для всего компьютера. В режиме **Для приложений** через локальный прокси работают только те программы, где вы указали его адрес. В **Диагностике** можно проверить соединение.
 
-Нажмите на солнце или луну вверху окна, чтобы сменить тему. Если хотите, чтобы она менялась вместе с системой, выберите **Настройки → Тема → Как в Windows**.
+Номер версии и установка обновлений находятся в разделе **Настройки → Обновления**. Нажмите на солнце или луну вверху окна, чтобы сменить тему. Если хотите, чтобы она менялась вместе с системой, выберите **Настройки → Тема → Как в Windows**.
 
 ## Тарифы и приглашения
 
@@ -45,10 +45,10 @@ Telegram на телефоне? Отправьте боту `/key`, введит
 Откройте PowerShell в папке с загруженным файлом и выполните команду
 
 ```powershell
-Get-FileHash .\PRISMA-Setup-0.7.0-win-x64.exe -Algorithm SHA256
+Get-FileHash .\PRISMA-Setup-0.7.1-win-x64.exe -Algorithm SHA256
 ```
 
-Сравните результат с [SHA256SUMS.txt](https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.0/SHA256SUMS.txt). Если значения различаются, не запускайте файл. При первой установке PRISMA скачивает сетевой компонент [sing-box](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) и проверяет архив и файлы внутри него.
+Сравните результат с [SHA256SUMS.txt](https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.1/SHA256SUMS.txt). Если значения различаются, не запускайте файл. При первой установке PRISMA скачивает сетевой компонент [sing-box](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) и проверяет архив и файлы внутри него.
 
 </details>
 
