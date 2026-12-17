@@ -1,0 +1,137 @@
+name: Publish PRISMA for Windows and Android
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/attach-session-fixes.yml']
+
+permissions: {}
+
+jobs:
+  android:
+    if: github.repository == 'Nemat0-0/PRISMA' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check SHA-256, upload both files and publish the Android prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo='Nemat0-0/PRISMA'
+          artifact='PRISMA-0.1.2.apk'
+          digest='46bab6b0b7d8eedee1685ab28a577c89dd6fe803d5ea93b0617baa2d324f60cf'
+          release_sha=$(gh api "repos/$repo/commits/$GITHUB_SHA" --jq '.parents[0].sha')
+          test "$release_sha" = "f1cb0ddcc019207480f4090010e971ef234ef7b1"
+          draft_id() {
+            gh api "repos/$repo/releases/$id" | jq -er --arg h "$release_sha" 'select(.draft==true and .tag_name=="android-v0.1.2" and .target_commitish==$h) | .id'
+          }
+          gh api "repos/$repo/releases" | jq -e 'all(.[]; .tag_name != "android-v0.1.2" and .name != "PRISMA 0.1.2 · Android")' >/dev/null
+          for part in d912c7cbd0e1d2c166425280f1f406f8f913c48a 844e7c89af05f309602d40c13d8dbf8660bc6c4f; do
+            gh api "repos/$repo/git/blobs/$part" -H 'Accept: application/vnd.github.raw+json' >> "$artifact"
+          done
+          printf '%s  %s\n' "$digest" "$artifact" > PRISMA-0.1.2.apk.sha256
+          sha256sum --check PRISMA-0.1.2.apk.sha256
+          test "$(stat -c %s "$artifact")" = 29199742
+          echo 'efc3ebff0113e7d53279c3d00415afe397a5e79f0b28da5a363c9170bc206e3c  PRISMA-0.1.2.apk.sha256' | sha256sum --check
+          notes=$(cat <<'RELEASE'
+          [**Скачать PRISMA для Android**](https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.2/PRISMA-0.1.2.apk) · [SHA-256](https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.2/PRISMA-0.1.2.apk.sha256)
+
+          **Сохранение входа.** Если во время обновления сессии пропадёт связь, PRISMA повторит запрос, когда сеть вернётся. Повторно входить через Telegram из-за такого обрыва больше не нужно.
+
+          **Вход с другого устройства.** На экране входа выберите «Через другое устройство». На устройстве, где вы уже вошли, откройте «Аккаунт» → «Подтвердить вход». Введите код и проверьте, какое устройство подключаете. Код действует 5 минут. Никому его не отправляйте.
+
+          Установите обновление поверх прежней версии. Начиная с 0.1.1 его можно получить в настройках приложения. Подтвердите установку в Android.
+
+          [Поддержка](https://t.me/PrismaOneVPN_bot?start=support)
+          RELEASE
+          )
+          id=$(gh api --method POST "repos/$repo/releases" -f tag_name=android-v0.1.2 -f target_commitish="$release_sha" -f name='PRISMA 0.1.2 · Android' -F draft=true -F prerelease=true -f body="$notes" --jq .id)
+          [[ "$id" =~ ^[1-9][0-9]*$ ]]
+          for file in "$artifact" PRISMA-0.1.2.apk.sha256; do
+            test "$(draft_id)" = "$id"
+            type=text/plain
+            if [[ "$file" = "$artifact" ]]; then type=application/vnd.android.package-archive; fi
+            expected="sha256:$(sha256sum "$file" | cut -d ' ' -f 1)"
+            found=$(gh api "repos/$repo/releases/$id/assets" | jq -r --arg f "$file" '.[] | select(.name==$f) | .digest')
+            if [[ -z "$found" ]]; then
+              found=$(gh api --method POST "https://uploads.github.com/repos/$repo/releases/$id/assets?name=$file" \
+                -H "Content-Type: $type" --input "$file" --jq .digest)
+            fi
+            test "$found" = "$expected"
+            printf 'Verified %s\n' "$file"
+          done
+          test "$(draft_id)" = "$id"
+          for attempt in 1 2 3 4; do
+            if gh api "repos/$repo/releases/$id" | jq -e '(.assets | length) == 2' >/dev/null; then break; fi
+            sleep 3
+          done
+          gh api "repos/$repo/releases/$id" | jq -e --arg d "sha256:$digest" --arg f "$artifact" '(.assets | length)==2 and any(.assets[]; .name==$f and .digest==$d) and any(.assets[]; .name=="PRISMA-0.1.2.apk.sha256")' >/dev/null
+          gh api --method PATCH "repos/$repo/releases/$id" -F draft=false -F prerelease=true -f make_latest=false | jq -e '.draft == false and .prerelease == true and .tag_name=="android-v0.1.2"' >/dev/null
+
+  windows:
+    if: github.repository == 'Nemat0-0/PRISMA' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check SHA-256, upload both files and publish the Windows prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo='Nemat0-0/PRISMA'
+          artifact='PRISMA-Setup-0.7.2-win-x64.exe'
+          digest='78fe4883d4ac434bb6a2f84574161ef90e4608abb25fb9a6034bbb7d36b7a714'
+          release_sha=$(gh api "repos/$repo/commits/$GITHUB_SHA" --jq '.parents[0].sha')
+          test "$release_sha" = "f1cb0ddcc019207480f4090010e971ef234ef7b1"
+          draft_id() {
+            gh api "repos/$repo/releases/$id" | jq -er --arg h "$release_sha" 'select(.draft==true and .tag_name=="v0.7.2" and .target_commitish==$h) | .id'
+          }
+          gh api "repos/$repo/releases" | jq -e 'all(.[]; .tag_name != "v0.7.2" and .name != "PRISMA 0.7.2 · Windows")' >/dev/null
+          for part in 52139338c56d825aa2eb46528d8c9be0e2c01f9c 3d04e9b485b6660bdd5b2fc229c4c874a0ae79d1 f0aa97b07855835b99f6e28471bc84684d555b22 b5b3b61624ffea3c581955ce4769bb5307347c88; do
+            gh api "repos/$repo/git/blobs/$part" -H 'Accept: application/vnd.github.raw+json' >> "$artifact"
+          done
+          printf '%s  %s\n' "$digest" "$artifact" > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          test "$(stat -c %s "$artifact")" = 55242109
+          echo '66793477c0014b83aaa84067aff4b3c8d173b6b3eef7ebf79d544d5e9d215a2f  SHA256SUMS.txt' | sha256sum --check
+          notes=$(cat <<'RELEASE'
+          [**Скачать PRISMA для Windows**](https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.2/PRISMA-Setup-0.7.2-win-x64.exe) · [SHA-256](https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.2/SHA256SUMS.txt)
+
+          **Сохранение входа.** Если во время обновления сессии пропадёт связь, PRISMA повторит запрос, когда сеть вернётся. Повторно входить через Telegram из-за такого обрыва больше не нужно.
+
+          **Вход с другого устройства.** На экране входа выберите «Через другое устройство». На устройстве, где вы уже вошли, откройте «Аккаунт» → «Подтвердить вход». Введите код и проверьте, какое устройство подключаете. Код действует 5 минут. Никому его не отправляйте.
+
+          Откройте «Настройки» → «Обновления». Установите обновление после отключения VPN.
+
+          [Поддержка](https://t.me/PrismaOneVPN_bot?start=support)
+          RELEASE
+          )
+          id=$(gh api --method POST "repos/$repo/releases" -f tag_name=v0.7.2 -f target_commitish="$release_sha" -f name='PRISMA 0.7.2 · Windows' -F draft=true -F prerelease=true -f body="$notes" --jq .id)
+          [[ "$id" =~ ^[1-9][0-9]*$ ]]
+          for file in "$artifact" SHA256SUMS.txt; do
+            test "$(draft_id)" = "$id"
+            type=text/plain
+            if [[ "$file" = "$artifact" ]]; then type=application/octet-stream; fi
+            expected="sha256:$(sha256sum "$file" | cut -d ' ' -f 1)"
+            found=$(gh api "repos/$repo/releases/$id/assets" | jq -r --arg f "$file" '.[] | select(.name==$f) | .digest')
+            if [[ -z "$found" ]]; then
+              found=$(gh api --method POST "https://uploads.github.com/repos/$repo/releases/$id/assets?name=$file" \
+                -H "Content-Type: $type" --input "$file" --jq .digest)
+            fi
+            test "$found" = "$expected"
+            printf 'Verified %s\n' "$file"
+          done
+          test "$(draft_id)" = "$id"
+          for attempt in 1 2 3 4; do
+            if gh api "repos/$repo/releases/$id" | jq -e '(.assets | length) == 2' >/dev/null; then break; fi
+            sleep 3
+          done
+          gh api "repos/$repo/releases/$id" | jq -e --arg d "sha256:$digest" --arg f "$artifact" '(.assets | length)==2 and any(.assets[]; .name==$f and .digest==$d) and any(.assets[]; .name=="SHA256SUMS.txt")' >/dev/null
+          gh api --method PATCH "repos/$repo/releases/$id" -F draft=false -F prerelease=true -f make_latest=false | jq -e '.draft == false and .prerelease == true and .tag_name=="v0.7.2"' >/dev/null
+
