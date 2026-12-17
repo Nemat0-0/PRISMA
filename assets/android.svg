@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 68" width="244" height="68" role="img" aria-label="Скачать для Android">
+  <title>Скачать PRISMA для Android</title>
+  <rect width="244" height="68" rx="17" fill="#0657ce"/>
+  <rect x=".5" y=".5" width="243" height="67" rx="16.5" stroke="#67bcff" stroke-opacity=".38" fill="none"/>
+  <g transform="translate(16 16) scale(.81)"><path d="M14 16 10 9M34 16l4-7" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><path d="M3 34C3 22.1 12 14 24 14s21 8.1 21 20Z" fill="#fff"/><g fill="#0657ce"><circle cx="14.5" cy="25" r="1.9"/><circle cx="33.5" cy="25" r="1.9"/></g></g>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#fff">
+    <text x="70" y="25" font-size="14">Скачать для</text>
+    <text x="69" y="49" font-size="22" font-weight="600">Android</text>
+  </g>
+  <path d="M211 22V39M204 32L211 39L218 32M201 42V44Q201 46 203 46H219Q221 46 221 44V42" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
