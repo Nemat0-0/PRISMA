@@ -2,10 +2,10 @@
 <h1 align="center">PRISMA</h1>
 <p align="center">VPN для Windows с выходом во Франкфурте.<br>Подключите весь компьютер или выберите прокси для отдельных приложений.</p>
 <p align="center">
-  <a href="https://github.com/Nemat0-0/PRISMA/releases"><img src="assets/download.svg" alt="Скачать для Windows x64" width="278"></a>
+  <a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.6.8/PRISMA-Setup-0.6.8-win-x64.exe"><img src="assets/download.svg" alt="Скачать для Windows x64" width="278"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/Nemat0-0/PRISMA/releases">Все версии и SHA-256</a>　·　<a href="https://t.me/PrismaOneVPN_bot">Войти через Telegram</a>
+  <a href="https://github.com/Nemat0-0/PRISMA/releases/tag/v0.6.8">Версия 0.6.8</a>　·　<a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.6.8/SHA256SUMS.txt">SHA-256</a>　·　<a href="https://t.me/PrismaOneVPN_bot">Войти через Telegram</a>
 </p>
 
 ![Окно PRISMA для Windows. Выбор сервера и режима подключения](assets/windows.png)
@@ -30,10 +30,10 @@ Telegram на телефоне? Отправьте боту `/key`, введит
 Откройте PowerShell в папке с загруженным файлом и выполните команду
 
 ```powershell
-Get-FileHash .\PRISMA-Setup-*-win-x64.exe -Algorithm SHA256
+Get-FileHash .\PRISMA-Setup-0.6.8-win-x64.exe -Algorithm SHA256
 ```
 
-Сравните результат с файлом SHA256SUMS.txt из того же выпуска. Если значения различаются, не запускайте файл. При первой установке PRISMA скачивает сетевой компонент [sing-box](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) и проверяет архив и файлы внутри него.
+Сравните результат с [SHA256SUMS.txt](https://github.com/Nemat0-0/PRISMA/releases/download/v0.6.8/SHA256SUMS.txt). Если значения различаются, не запускайте файл. При первой установке PRISMA скачивает сетевой компонент [sing-box](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) и проверяет архив и файлы внутри него.
 
 </details>
 
