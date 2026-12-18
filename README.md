@@ -4,8 +4,8 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.2/PRISMA-0.1.2.apk"><img src="assets/android.svg" width="244" alt="Скачать для Android"></a>
-  <a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.2/PRISMA-Setup-0.7.2-win-x64.exe"><img src="assets/windows.svg" width="244" alt="Скачать для Windows"></a>
+  <a href="https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.3/PRISMA-0.1.3.apk"><img src="assets/android.svg" width="244" alt="Скачать для Android"></a>
+  <a href="https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.3/PRISMA-Setup-0.7.3-win-x64.exe"><img src="assets/windows.svg" width="244" alt="Скачать для Windows"></a>
 </p>
 
 <p align="center">
@@ -16,12 +16,16 @@
 
 В PRISMA нажмите **Войти через Telegram**. Сверьте шесть цифр в приложении и в [чате с ботом](https://t.me/PrismaOneVPN_bot). Подтвердите свой вход и вернитесь в приложение. На телефоне и компьютере используйте один аккаунт Telegram.
 
-**Если Telegram недоступен**, а на телефоне или компьютере вы уже вошли в PRISMA, обновите оба приложения. На новом устройстве нажмите **Через другое устройство**. На том, где сохранился вход, откройте **Аккаунт → Подтвердить вход**, введите код с нового устройства и убедитесь, что подтверждаете свой вход. Код действует пять минут. Лимит устройств зависит от тарифа.
+**Если Telegram недоступен**, подтвердите вход на устройстве, где PRISMA уже открыта с вашим аккаунтом. Обновите оба приложения и убедитесь, что на тарифе есть свободное место.
+
+1. На новом устройстве выберите **Через другое устройство**. Появятся QR-код и восемь цифр.
+2. На устройстве с действующим входом откройте **Аккаунт → Подтвердить вход**. Отсканируйте QR телефоном или введите цифры вручную.
+3. Сверьте цифры и платформу. Подтвердите только свой запрос и дождитесь завершения входа. Код действует пять минут. Никому его не отправляйте.
 
 <details>
 <summary><strong>Android</strong>　Установка APK и первый запуск</summary>
 
-1. Скачайте [PRISMA 0.1.2](https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.2/PRISMA-0.1.2.apk) для Android 8.0 и новее или выберите **Получить APK в Telegram** в [меню бота](https://t.me/PrismaOneVPN_bot?start=apps). Откройте файл `PRISMA-0.1.2.apk` из папки **Загрузки**.
+1. Скачайте [PRISMA 0.1.3](https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.3/PRISMA-0.1.3.apk) для Android 8.0 и новее или выберите **Получить APK в Telegram** в [меню бота](https://t.me/PrismaOneVPN_bot?start=apps). Откройте файл `PRISMA-0.1.3.apk` из папки **Загрузки**.
 2. Нажмите **Установить**. Если Google Play Защита предложит проверить приложение, запустите проверку и дождитесь результата.
 3. Войдите через Telegram и нажмите **Подключить**. При первом подключении Android запросит разрешение на VPN.
 
@@ -34,7 +38,7 @@
 <details>
 <summary><strong>Windows</strong>　Установка и выбор режима</summary>
 
-1. Скачайте [PRISMA 0.7.2 для Windows x64](https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.2/PRISMA-Setup-0.7.2-win-x64.exe). У этого выпуска пока нет подписи издателя Windows. Сверьте контрольную сумму перед запуском.
+1. Скачайте [PRISMA 0.7.3 для Windows x64](https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.3/PRISMA-Setup-0.7.3-win-x64.exe). У этого выпуска пока нет подписи издателя Windows. Сверьте контрольную сумму перед запуском.
 2. Установите приложение с правами администратора. Во время установки PRISMA скачает [сетевой компонент](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) с GitHub и проверит его.
 3. После входа выберите **Системный VPN** и нажмите на призму. Этот режим подключает весь компьютер. Для отдельных программ выберите режим **Для приложений** и укажите в них адрес прокси из PRISMA.
 
@@ -58,14 +62,14 @@
 
 | Предварительные выпуски | Файл | SHA-256 |
 | --- | --- | --- |
-| [Android 0.1.2](https://github.com/Nemat0-0/PRISMA/releases/tag/android-v0.1.2) | APK · 29,2 МБ | [Сумма APK](https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.2/PRISMA-0.1.2.apk.sha256) |
-| [Windows 0.7.2](https://github.com/Nemat0-0/PRISMA/releases/tag/v0.7.2) | EXE · 55,2 МБ | [Сумма EXE](https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.2/SHA256SUMS.txt) |
+| [Android 0.1.3](https://github.com/Nemat0-0/PRISMA/releases/tag/android-v0.1.3) | APK · 29,5 МБ | [Сумма APK](https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.1.3/PRISMA-0.1.3.apk.sha256) |
+| [Windows 0.7.3](https://github.com/Nemat0-0/PRISMA/releases/tag/v0.7.3) | EXE · 55,4 МБ | [Сумма EXE](https://github.com/Nemat0-0/PRISMA/releases/download/v0.7.3/SHA256SUMS.txt) |
 
 В Windows откройте PowerShell в папке с файлом и выполните команду для своей платформы.
 
 ```powershell
-Get-FileHash .\PRISMA-0.1.2.apk -Algorithm SHA256
-Get-FileHash .\PRISMA-Setup-0.7.2-win-x64.exe -Algorithm SHA256
+Get-FileHash .\PRISMA-0.1.3.apk -Algorithm SHA256
+Get-FileHash .\PRISMA-Setup-0.7.3-win-x64.exe -Algorithm SHA256
 ```
 
 </details>
