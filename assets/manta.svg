@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="156" viewBox="0 0 1040 156" role="img" aria-label="Скат PRISMA">
+  <title>Скат PRISMA</title>
+  <defs>
+    <style>
+      @keyframes glide {0%,100%{transform:translateY(2px)}50%{transform:translateY(-4px)}}
+      @media (prefers-reduced-motion: no-preference) {
+        .manta{animation:glide 6s ease-in-out infinite}
+      }
+    </style>
+    <linearGradient id="tide"><stop stop-color="#4390ff" stop-opacity="0"/><stop offset=".24" stop-color="#3c94ff" stop-opacity=".44"/><stop offset=".5" stop-color="#3ee2ff" stop-opacity=".63"/><stop offset=".76" stop-color="#3c94ff" stop-opacity=".44"/><stop offset="1" stop-color="#4390ff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fin" x2=".28" y2=".85"><stop stop-color="white"/><stop offset=".5" stop-color="#f4fbff"/><stop offset="1" stop-color="#a9d6ff"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#35c7ff" stop-opacity=".23"/><stop offset="1" stop-color="#72cfff" stop-opacity="0"/></radialGradient>
+    <clipPath id="shape"><path d="M0 31Q8 32 14 24C23 13 29 12 22 28Q18 34 28 35C62 38 94 27 134 11C157 1 158 8 143 21C119 42 110 79 70 80C32 80 29 100 0 111Z"/></clipPath>
+    <g id="half">
+      <path d="M0 31Q8 32 14 24C23 13 29 12 22 28Q18 34 28 35C62 38 94 27 134 11C157 1 158 8 143 21C119 42 110 79 70 80C32 80 29 100 0 111Z" fill="url(#fin)"/>
+      <path d="M0 31Q8 32 14 24C23 13 29 12 22 28Q18 34 28 35C62 38 94 27 134 11C157 1 158 8 143 21C119 42 110 79 70 80C32 80 29 100 0 111" fill="none" stroke="#508fdb" stroke-width="1.35"/>
+      <g clip-path="url(#shape)" stroke="#468edc" stroke-width=".9" stroke-opacity=".63" fill="none">
+        <path d="M0 37C49 52 95 35 146 11"/>
+        <path d="M0 42.9C49 57.5 95 37.8 144.6 13.3"/>
+        <path d="M0 48.8C49 62.9 95 40.6 143.3 15.5"/>
+        <path d="M0 54.7C49 68.4 95 43.5 141.9 17.8"/>
+        <path d="M0 60.6C49 73.8 95 46.3 140.5 20.1"/>
+        <path d="M0 66.5C49 79.3 95 49.1 139.2 22.4"/>
+        <path d="M0 72.5C49 84.7 95 51.9 137.8 24.6"/>
+        <path d="M0 78.4C49 90.2 95 54.7 136.5 26.9"/>
+        <path d="M0 84.3C49 95.6 95 57.5 135.1 29.2"/>
+        <path d="M0 90.2C49 101.1 95 60.4 133.7 31.5"/>
+        <path d="M0 96.1C49 106.5 95 63.2 132.4 33.7"/>
+        <path d="M0 102C49 112 95 66 131 36"/>
+      </g>
+      <path d="M6 98Q22 80 45 77L60 74Q36 82 17 98Z" fill="#649adf" opacity=".28"/>
+      <path d="M23 39Q26 36 30 39Q26 45 23 39Z" fill="#164987"/>
+    </g>
+  </defs>
+  <ellipse cx="520" cy="76" rx="320" ry="75" fill="url(#light)"/>
+  <g stroke="url(#tide)" stroke-width=".93" fill="none">
+      <path d="M0 80C120 -61 201 140 349 65S464 65 529 63S720 137 854 77S974 48 1040 79"/>
+      <path d="M0 84.2C120 -52.5 201 143.6 349 67.9S464 66.4 529 66S720 134 854 78.4S974 53.9 1040 82.8"/>
+      <path d="M0 88.3C120 -43.9 201 147.2 349 70.8S464 67.8 529 69S720 131 854 79.8S974 59.8 1040 86.5"/>
+      <path d="M0 92.5C120 -35.4 201 150.8 349 73.8S464 69.2 529 72S720 128 854 81.2S974 65.8 1040 90.3"/>
+      <path d="M0 96.6C120 -26.8 201 154.5 349 76.7S464 70.5 529 75S720 125 854 82.5S974 71.7 1040 94.1"/>
+      <path d="M0 100.8C120 -18.3 201 158.1 349 79.6S464 71.9 529 78S720 122 854 83.9S974 77.6 1040 97.8"/>
+      <path d="M0 104.9C120 -9.8 201 161.7 349 82.5S464 73.3 529 81S720 119 854 85.3S974 83.5 1040 101.6"/>
+      <path d="M0 109.1C120 -1.2 201 165.3 349 85.5S464 74.7 529 84S720 116 854 86.7S974 89.5 1040 105.4"/>
+      <path d="M0 113.2C120 7.3 201 168.9 349 88.4S464 76.1 529 87S720 113 854 88.1S974 95.4 1040 109.2"/>
+      <path d="M0 117.4C120 15.8 201 172.5 349 91.3S464 77.5 529 90S720 110 854 89.5S974 101.3 1040 112.9"/>
+      <path d="M0 121.5C120 24.4 201 176.2 349 94.2S464 78.8 529 93S720 107 854 90.8S974 107.2 1040 116.7"/>
+      <path d="M0 125.7C120 32.9 201 179.8 349 97.2S464 80.2 529 96S720 104 854 92.2S974 113.2 1040 120.5"/>
+      <path d="M0 129.8C120 41.5 201 183.4 349 100.1S464 81.6 529 99S720 101 854 93.6S974 119.1 1040 124.2"/>
+      <path d="M0 134C120 50 201 187 349 103S464 83 529 102S720 98 854 95S974 125 1040 128"/>
+  </g>
+  <g class="manta">
+    <g transform="translate(520 17) rotate(-5 0 65) scale(.81)">
+      <path d="M-3 102C-2 134 18 143 11 160Q21 151 9 132Q1 120 3 102Z" fill="#609bda"/>
+      <use href="#half"/><use href="#half" transform="scale(-1 1)"/>
+      <path d="M-2 32H2V108H-2Z" fill="#ecf8ff" opacity=".4"/>
+      <path d="M0 45 14 69H-14ZM0 54-6 65H6Z" fill="#2d70e3" fill-rule="evenodd"/>
+      <path d="M0 45V54L-6 65-14 69Z" fill="#76daff"/>
+      <path d="M-14 69-6 65H6L14 69Z" fill="#173fb7"/>
+    </g>
+  </g>
+</svg>

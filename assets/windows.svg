@@ -1,11 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 68" width="244" height="68" role="img" aria-label="Скачать для Windows">
-  <title>Скачать PRISMA для Windows</title>
-  <rect width="244" height="68" rx="17" fill="#0b2547"/>
-  <rect x=".5" y=".5" width="243" height="67" rx="16.5" stroke="#67bcff" stroke-opacity=".38" fill="none"/>
-  <g transform="translate(16 14) scale(.81)"><path d="M6 6H23V23H6ZM26 6H43V23H26ZM6 26H23V43H6ZM26 26H43V43H26Z" fill="#fff"/></g>
-  <g font-family="Segoe UI,Arial,sans-serif" fill="#fff">
-    <text x="70" y="25" font-size="14">Скачать для</text>
-    <text x="69" y="49" font-size="22" font-weight="600">Windows</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="78" viewBox="-4 -5 252 78" role="img" aria-label="Скачать для Windows x64">
+  <title>Скачать PRISMA для Windows x64</title>
+  <defs>
+    <linearGradient id="button" x2=".96" y2=".34"><stop stop-color="#101e37"/><stop offset="1" stop-color="#173865"/></linearGradient>
+    <clipPath id="edge"><rect x=".5" y=".5" width="243" height="67" rx="15"/></clipPath>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="244" height="68" fill="url(#button)"/>
+    <path d="M241 0H244V68H170Z" fill="#69d1ff" opacity=".12"/>
+    <path d="M246 0 198 68H244Z" fill="#99eaff" opacity=".12"/>
+    <path d="M0 64H148L242 0 146 68H0Z" fill="#81d7fa" opacity=".1"/>
   </g>
-  <path d="M211 22V39M204 32L211 39L218 32M201 42V44Q201 46 203 46H219Q221 46 221 44V42" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x=".5" y=".5" width="243" height="67" rx="15" fill="none" stroke="#7cc8ff" stroke-opacity=".5"/>
+  <path d="M18 20H31V33H18ZM34 20H47V33H34ZM18 36H31V49H18ZM34 36H47V49H34Z" fill="white"/>
+  <g fill="white" font-family="Segoe UI,Arial,sans-serif">
+    <text x="63" y="26" font-size="14">Скачать для</text>
+    <text x="62" y="49" font-size="21" font-weight="650" letter-spacing="-.4">Windows x64</text>
+  </g>
+  <path d="M216 23V39M209 32 216 39 223 32M207 41V45H225V41" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 </svg>
