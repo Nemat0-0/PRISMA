@@ -1,0 +1,220 @@
+name: PRISMA ONE 0.8.0 and 0.2.0 / draft
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-prisma-one-080.yml']
+permissions: {}
+concurrency:
+  group: prisma-one-distribution-080
+  cancel-in-progress: false
+jobs:
+  verify-and-draft:
+    if: github.repository == 'Nemat0-0/PRISMA' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - name: Check both release packages and draft prereleases
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          """Run once on the reviewed commit, without checkout or external actions."""
+          import hashlib
+          import json
+          import os
+          import subprocess
+          import time
+          import tempfile
+          import re
+
+          REPO = 'Nemat0-0/PRISMA'
+          OWNER_ID = '301599916'
+          REPO_ID = '1500336475'
+
+          def check(condition, msg):
+              if not condition:
+                  raise RuntimeError(msg)
+
+          def api(path, method='GET', *, payload=None, data=None, content_type='application/json', raw=False):
+              host = 'uploads.github.com' if data is not None else 'api.github.com'
+              endpoint = f'https://{host}/repos/{REPO}/{path}'
+              cmd = ['gh', 'api', '--method', method, endpoint]
+              if raw:
+                  cmd += ['-H','Accept: application/vnd.github.raw+json']
+              if payload is not None:
+                  check(data is None, 'Conflicting request bodies')
+                  data = json.dumps(payload,ensure_ascii=False).encode('utf-8')
+              if host == 'uploads.github.com':
+                  with tempfile.NamedTemporaryFile(prefix='package-',dir=os.environ['RUNNER_TEMP']) as f:
+                      f.write(data)
+                      f.flush()
+                      cmd += ['--input',f.name,'-H','Content-Type: '+content_type]
+                      r = subprocess.run(cmd,capture_output=True,timeout=120)
+              else:
+                  if data is not None:
+                      cmd += ['--input','-','-H','Content-Type: '+content_type]
+                  r = subprocess.run(cmd,input=data,capture_output=True,timeout=120)
+              if r.returncode:
+                  status = re.search(rb'HTTP (\d{3})',r.stderr)
+                  code = status.group(1).decode() if status else 'no status'
+                  raise RuntimeError('GitHub API request failed: '+method+' '+path.split('?')[0]+' ('+code+')')
+              return r.stdout if raw else json.loads(r.stdout)
+
+          def guard():
+              check(os.environ.get('GITHUB_REPOSITORY')==REPO and os.environ.get('GITHUB_REPOSITORY_ID')==REPO_ID and
+                    os.environ.get('GITHUB_REPOSITORY_OWNER_ID')==OWNER_ID and os.environ.get('GITHUB_REF')=='refs/heads/main',
+                    'Wrong repository or ref')
+              commit = os.environ['GITHUB_SHA']
+              check(api('git/ref/heads/main')['object']['sha']==commit,'main moved')
+
+          def matches(item):
+              page = 1
+              hits = []
+              while True:
+                  entries = api('releases?per_page=100&page='+str(page))
+                  hits.extend(x['id'] for x in entries if x['tag_name']==item['tag'] or x['name']==item['title'])
+                  if len(entries)<100:
+                      break
+                  page += 1
+              check(len(hits)<=1, 'Duplicate release')
+              return hits[0] if hits else None
+
+          def validate(item, release, *, draft=True, complete=True):
+              check(release['author']['login']=='github-actions[bot]' and release['draft'] is draft and release['prerelease'] is True
+                    and release['tag_name']==item['tag'] and release['target_commitish']==TARGET and
+                    release['name']==item['title'] and release['body'].replace('\r\n','\n').strip()==item['body'].strip(),
+                    'Refusing unexpected release metadata')
+              expected = {item['file']:(item['size'],item['sha256']),item['hashname']:(item['hashsize'],item['hashsha'])}
+              seen=set()
+              for x in release['assets']:
+                  name = x['name']
+                  check(name in expected and name not in seen,'Unexpected release file')
+                  size,digest = expected[name]
+                  check(x['state']=='uploaded' and x['size']==size and x['digest']=='sha256:'+digest,'Release asset mismatch')
+                  seen.add(name)
+              if complete:
+                  check(seen==set(expected),'Incomplete assets')
+              return seen
+
+          def check_tag(item):
+              refs=api('git/matching-refs/tags/'+item['tag'])
+              check(all(x['ref']!='refs/tags/'+item['tag'] for x in refs),'Existing tag')
+
+          def get_release(idx):
+              check(type(idx) is int and idx>0, 'Bad release ID')
+              return api('releases/'+str(idx))
+
+          def load_assets(item):
+              package = b''.join(api('git/blobs/'+sha,raw=True) for sha in item['chunks'])
+              checksums = (item['sha256']+'  '+item['file']+'\n').encode('ascii')
+              for data,size,digest in [(package,item['size'],item['sha256']), (checksums,item['hashsize'],item['hashsha'])]:
+                  check(len(data)==size and hashlib.sha256(data).hexdigest()==digest,'Local size/hash mismatch')
+              return [(item['file'],package,item['mime']), (item['hashname'],checksums,'text/plain')]
+
+          def draft(item, idx, files):
+              check_tag(item)
+              if idx is None:
+                  guard()
+                  idx=api('releases','POST',payload=dict(tag_name=item['tag'],target_commitish=TARGET,name=item['title'],
+                                   body=item['body'],prerelease=True,draft=True,make_latest='false'))['id']
+              for name,data,mime in files:
+                  seen=validate(item,get_release(idx),complete=False)
+                  if name in seen:
+                      continue
+                  guard()
+                  result=api(f'releases/{idx}/assets?name={name}','POST',data=data,content_type=mime)
+                  check(result['name']==name and result['state']=='uploaded' and result['size']==len(data)
+                        and result['digest']=='sha256:'+hashlib.sha256(data).hexdigest(),'Upload digest mismatch')
+                  print('Verified upload:',name)
+              for attempt in range(6):
+                  if len(get_release(idx)['assets'])>=2:
+                      break
+                  time.sleep(2)
+              validate(item,get_release(idx))
+              return idx
+
+          def stage(mode):
+              check(mode in ('draft','publish'),'Unknown stage')
+              guard()
+              ids=[]
+              for item in PRODUCTS:
+                  check_tag(item)
+                  idx = matches(item)
+                  if idx is not None:
+                      validate(item,get_release(idx),complete=mode=='publish')
+                  check(mode!='publish' or idx is not None,'Missing draft')
+                  ids.append(idx)
+              if mode=='draft':
+                  packages=[load_assets(item) for item in PRODUCTS]
+                  ids=[draft(item,idx,files) for item,idx,files in zip(PRODUCTS,ids,packages)]
+              check(len(set(ids))==len(ids)==2,'Unexpected release count')
+              for item,idx in zip(PRODUCTS,ids):
+                  check_tag(item)
+                  validate(item,get_release(idx))
+                  print('Draft verified:',item['tag'],item['size'],item['sha256'])
+              if mode=='publish':
+                  for item,idx in zip(PRODUCTS,ids):
+                      guard()
+                      check_tag(item)
+                      validate(item,get_release(idx))
+                      result=api('releases/'+str(idx),'PATCH',payload=dict(draft=False,prerelease=True,make_latest='false'))
+                      validate(item,result,draft=False)
+                      print('Published prerelease:',item['tag'])
+
+          def run():
+              guard()
+              current=api('commits/'+os.environ['GITHUB_SHA'])
+              check([x['sha'] for x in current['parents']]==[PARENT], 'Unexpected parent commit')
+              check([x['filename'] for x in current['files']]==[WORKFLOW], 'Unexpected commit contents')
+              stage(MODE)
+
+          WORKFLOW = '.github/workflows/release-prisma-one-080.yml'
+          TARGET = 'a78cfe9c60d7859b834a1f9879184d92d311acc2'
+          PARENT = 'a78cfe9c60d7859b834a1f9879184d92d311acc2'
+          MODE = 'draft'
+          PRODUCTS = [
+            {
+              "platform": "Android",
+              "file": "PRISMA-0.2.0.apk",
+              "tag": "android-v0.2.0",
+              "title": "PRISMA ONE 0.2.0 · Android",
+              "hashname": "PRISMA-0.2.0.apk.sha256",
+              "size": 30703366,
+              "sha256": "60133cbd4e5c3272b36cd27e404e59d4d7e6adfa304c96530130c5b4b3780486",
+              "hashsha": "781e51c48d166b17cace78e17a64743bdb1032afeca8a7942559c095ee2d2458",
+              "hashsize": 83,
+              "mime": "application/vnd.android.package-archive",
+              "chunks": [
+                "9fc373248afba960be625e9eb490c2564b368f72",
+                "a4176d77b3b0930fb7feddf878d33b4dd7a9c106",
+                "e0f1aa8dc3338851ebffb2082bf58fa0f6586c63",
+                "c4d8883b2a07fbdd0d191102c5fdce299a8cff80"
+              ],
+              "body": "[**Скачать PRISMA ONE для Android**](https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.2.0/PRISMA-0.2.0.apk) · [SHA-256](https://github.com/Nemat0-0/PRISMA/releases/download/android-v0.2.0/PRISMA-0.2.0.apk.sha256)\n\nПриложение запоминает рабочий канал и учитывает задержку при повторном подключении. Если связь с сервером управления прервалась, можно использовать ранее полученный профиль до конца его срока действия.\n\nПри переходе с Wi-Fi на мобильную сеть PRISMA ONE повторно проверяет канал. В настройках видны задержка и размер пакета.\n\nВ приложении откройте «Настройки» → «Проверить обновления» и подтвердите установку. Если скачали APK вручную, установите его поверх предыдущей версии.\n\n[Установка на Android](https://prismaone.org/android/)"
+            },
+            {
+              "platform": "Windows",
+              "file": "PRISMA-Setup-0.8.0-win-x64.exe",
+              "tag": "v0.8.0",
+              "title": "PRISMA ONE 0.8.0 · Windows",
+              "hashname": "SHA256SUMS.txt",
+              "size": 55458101,
+              "sha256": "1e9627e36ace113f691908d6a581664b9b9117ec35978dd01f6220e9bcf56532",
+              "hashsha": "637c88c4faa7b6b7055ac0385b178548e8ca196f5e5f911810414ee9e4b9ca90",
+              "hashsize": 97,
+              "mime": "application/octet-stream",
+              "chunks": [
+                "82fd9d9dfa93a4db184542da2c1f96c65d4434d8",
+                "24d9cc4838b2e630e6d0dca66648baac90c3447a",
+                "13dec32c45e314d267a178839bfa16185afe5436",
+                "2e4619a19d13de47d7b206c3d01a938be484439d",
+                "1624494efe50bc537408b9aaa058f9ae1438233b",
+                "fc1eef159eb7ef83f6110060121035db320daf7f",
+                "025b4310f11177ee95b14bbafc36a84c86920a33"
+              ],
+              "body": "[**Скачать PRISMA ONE для Windows x64**](https://github.com/Nemat0-0/PRISMA/releases/download/v0.8.0/PRISMA-Setup-0.8.0-win-x64.exe) · [SHA-256](https://github.com/Nemat0-0/PRISMA/releases/download/v0.8.0/SHA256SUMS.txt)\n\nПриложение запоминает рабочий канал и учитывает задержку при повторном подключении. Если связь с сервером управления прервалась, можно использовать ранее полученный профиль до конца его срока действия.\n\nВ разделе «Диагностика» появились средняя задержка, разброс и число неудачных проверок. В системном режиме размер пакета зависит от текущего подключения.\n\nОткройте «Настройки» → «Обновления». Перед установкой отключите VPN.\n\nУстановщик пока без подписи издателя Windows. Если скачали его вручную, сверьте SHA-256 перед запуском.\n\n[Установка на Windows](https://prismaone.org/windows/)"
+            }
+          ]
+          run()
