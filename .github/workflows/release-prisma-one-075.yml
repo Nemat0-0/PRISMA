@@ -26,6 +26,8 @@ jobs:
           import os
           import subprocess
           import time
+          import tempfile
+          import re
 
           REPO = 'Nemat0-0/PRISMA'
           OWNER_ID = '301599916'
@@ -44,11 +46,20 @@ jobs:
               if payload is not None:
                   check(data is None, 'Conflicting request bodies')
                   data = json.dumps(payload,ensure_ascii=False).encode('utf-8')
-              if data is not None:
-                  cmd += ['--input','-','-H','Content-Type: '+content_type]
-              r = subprocess.run(cmd,input=data,capture_output=True,timeout=120)
+              if host == 'uploads.github.com':
+                  with tempfile.NamedTemporaryFile(prefix='package-',dir=os.environ['RUNNER_TEMP']) as f:
+                      f.write(data)
+                      f.flush()
+                      cmd += ['--input',f.name,'-H','Content-Type: '+content_type]
+                      r = subprocess.run(cmd,capture_output=True,timeout=120)
+              else:
+                  if data is not None:
+                      cmd += ['--input','-','-H','Content-Type: '+content_type]
+                  r = subprocess.run(cmd,input=data,capture_output=True,timeout=120)
               if r.returncode:
-                  raise RuntimeError('GitHub API request failed: '+method+' '+path.split('?')[0])
+                  status = re.search(rb'HTTP (\d{3})',r.stderr)
+                  code = status.group(1).decode() if status else 'no status'
+                  raise RuntimeError('GitHub API request failed: '+method+' '+path.split('?')[0]+' ('+code+')')
               return r.stdout if raw else json.loads(r.stdout)
 
           def guard():
@@ -161,7 +172,7 @@ jobs:
 
           WORKFLOW = '.github/workflows/release-prisma-one-075.yml'
           TARGET = '2e6d4df5743aa7e297f531cfd23cf06dcbfedbb5'
-          PARENT = '2e6d4df5743aa7e297f531cfd23cf06dcbfedbb5'
+          PARENT = '50c88270c5055a99aad16a3ccd917e06ea93b755'
           MODE = 'draft'
           PRODUCTS = [
             {
