@@ -1,4 +1,4 @@
-name: PRISMA ONE 0.8.5 and 0.2.5 / draft
+name: PRISMA ONE 0.8.5 and 0.2.5 / publish
 on:
   push:
     branches: [main]
@@ -8,14 +8,14 @@ concurrency:
   group: prisma-one-distribution-085
   cancel-in-progress: false
 jobs:
-  verify-and-draft:
+  verify-and-publish:
     if: github.repository == 'Nemat0-0/PRISMA' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
       contents: write
     steps:
-      - name: Check both release packages and draft prereleases
+      - name: Check both release packages and publish prereleases
         shell: python
         env:
           GH_TOKEN: ${{ github.token }}
@@ -172,8 +172,8 @@ jobs:
 
           WORKFLOW = '.github/workflows/release-prisma-one-085.yml'
           TARGET = '524abc3d104e090d683f4ed94000b8c67270453f'
-          PARENT = '524abc3d104e090d683f4ed94000b8c67270453f'
-          MODE = 'draft'
+          PARENT = 'e07fd5b3039a17d2a301c4ad37ad602e124228a9'
+          MODE = 'publish'
           PRODUCTS = [
             {
               "platform": "Android",
